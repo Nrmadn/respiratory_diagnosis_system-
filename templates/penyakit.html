@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Kelola Penyakit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #3f51b5;
+            --primary-blue-dark: #303f9f;
+            --primary-blue-light: #5c6bc0;
+            --text-dark: #333;
+            --text-light: #f8f8f8;
+            --bg-light: #f4f7fa;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow-light: rgba(0, 0, 0, 0.05);
+            --shadow-medium: rgba(0, 0, 0, 0.1);
+            --danger-color: #e74c3c;
+            --danger-hover: #c0392b;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #eef5fc 0%, #dceefc 100%);
+            display: flex;
+            min-height: 100vh;
+            color: var(--text-dark);
+            font-size: 16px;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--primary-blue), var(--primary-blue-dark));
+            color: var(--text-light);
+            padding: 40px 25px;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 40px;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #ffffff;
+            position: relative;
+        }
+
+        .sidebar h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #ffffff;
+            opacity: 0.7;
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .sidebar nav {
+            width: 100%;
+        }
+
+        .sidebar a {
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+            padding: 12px 15px;
+            border-radius: 10px;
+            transition: background 0.3s ease, transform 0.2s ease;
+            font-weight: 600;
+            font-size: 1.05em;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar a.active {
+            background: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transform: translateX(5px);
+        }
+
+        .sidebar a svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+
+        .content {
+            flex-grow: 1;
+            padding: 40px;
+            background-color: var(--bg-light);
+            border-top-left-radius: 20px;
+            border-bottom-left-radius: 20px;
+            box-shadow: -5px 0 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .content-header h1 {
+            margin: 0;
+            color: var(--primary-blue);
+            font-size: 2.2em;
+            font-weight: 700;
+        }
+
+        form {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px var(--shadow-light);
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            max-width: 700px;
+            border: 1px solid var(--border-color);
+        }
+
+        form label {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        input[type="text"],
+        textarea {
+            padding: 14px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            background-color: #fcfcfc;
+            width: 100%;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            border-color: var(--primary-blue-light);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.15);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button[type="submit"] {
+            width: 150px;
+            background: linear-gradient(45deg, var(--primary-blue), var(--primary-blue-light));
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 15px rgba(63, 81, 181, 0.3);
+            align-self: flex-end;
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(45deg, var(--primary-blue-dark), var(--primary-blue));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(63, 81, 181, 0.4);
+        }
+
+        .list {
+            max-width: 700px;
+        }
+
+        .list-item {
+            background: var(--card-bg);
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .list-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .list-item strong {
+            color: var(--primary-blue-dark);
+            font-size: 1.15em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .list-item small {
+            display: block;
+            color: var(--text-light);
+            margin-bottom: 3px;
+            line-height: 1.4;
+            color: #666;
+        }
+
+        .list-item .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .list-item .action-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.2s ease;
+            color: var(--danger-color);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .list-item .action-button:hover {
+            background-color: rgba(231, 76, 60, 0.1);
+            text-decoration: underline;
+        }
+
+        .flash-message {
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            opacity: 0.95;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .flash-message.alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .flash-message.alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .flash-message.alert-warning {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+
+        .logout-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            margin-top: auto;
+            width: fit-content;
+            align-self: center;
+        }
+        .logout-button:hover {
+            background-color: #c82333;
+        }
+        .logout-button svg {
+            margin-right: 8px;
+        }
+
+
+        @media screen and (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+                border-bottom-left-radius: 0;
+                border-top-right-radius: 0;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 20px;
+            }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .sidebar a {
+                padding: 10px 15px;
+                margin: 5px;
+                font-size: 0.95em;
+                justify-content: center;
+                transform: none;
+            }
+
+            .sidebar a:hover {
+                transform: none;
+            }
+
+            .content {
+                padding: 25px 20px;
+                border-top-left-radius: 0;
+                border-bottom-left-radius: 0;
+                border-top-right-radius: 20px;
+                box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
+            }
+
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-bottom: 25px;
+            }
+
+            .content-header h1 {
+                font-size: 1.8em;
+                margin-bottom: 15px;
+            }
+
+            form,
+            .list {
+                max-width: 100%;
+            }
+
+            button[type="submit"] {
+                width: 100%;
+                padding: 14px;
+            }
+
+            .list-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                padding: 18px 20px;
+            }
+
+            .list-item a {
+                align-self: flex-end;
+            }
+            .logout-button {
+                align-self: center;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>Admin Panel</h2>
+        <nav>
+            <a href="{{ url_for('admin_dashboard') }}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                Dashboard
+            </a>
+            <a href="{{ url_for('data_gejala') }}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                    <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                Kelola Gejala
+            </a>
+            <a href="{{ url_for('data_penyakit') }}" class="active">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20v-5H6.5A2.5 2.5 0 0 1 4 9.5v-3A2.5 2.5 0 0 1 6.5 4H20V2">
+                    </path>
+                </svg>
+                Kelola Penyakit
+            </a>
+            <a href="{{ url_for('data_aturan') }}">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                </svg>
+                Kelola Aturan
+            </a>
+        </nav>
+        <a href="{{ url_for('logout') }}" class="logout-button">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Logout
+        </a>
+    </div>
+
+    <div class="content">
+        <div class="content-header">
+            <h1>Daftar Penyakit</h1>
+        </div>
+
+        {% with messages = flashed_messages %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-message alert-{{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('tambah_penyakit') }}">
+            <label for="nama_penyakit">Nama Penyakit:</label>
+            <input type="text" id="nama_penyakit" name="nama" placeholder="" required />
+
+            <label for="deskripsi_penyakit">Deskripsi:</label>
+            <textarea id="deskripsi_penyakit" name="deskripsi" placeholder="" rows="4"></textarea>
+
+            <label for="solusi_penyakit">Solusi:</label>
+            <textarea id="solusi_penyakit" name="solusi" placeholder="" rows="4"></textarea>
+
+            <button type="submit">Tambah Penyakit</button>
+        </form>
+
+        <div class="list">
+            {% for p in penyakit %}
+            <div class="list-item">
+                <div>
+                    <strong>{{ p.nama_penyakit }}</strong><br />
+                    <small>Deskripsi: {{ p.deskripsi }}</small><br />
+                    <small>Solusi: {{ p.solusi }}</small>
+                </div>
+                <div class="actions">
+                    <a href="{{ url_for('hapus_penyakit', id=p.id_penyakit) }}" class="action-button" onclick="return confirm('Apakah Anda yakin ingin menghapus penyakit ini?')">Hapus</a>
+                </div>
+            </div>
+            {% else %}
+            <div class="list-item">
+                <span>Belum ada data penyakit.</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Diagnosis (Checkbox)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+            --primary-color: #4CAF50; /* A fresh green */
+            --secondary-color: #2196F3; /* A calming blue */
+            --accent-color: #FFC107; /* A warm yellow for highlights */
+            --text-dark: #2c3e50;
+            --text-light: #555;
+            --bg-light: #ffffff;
+            --border-color: #e0e0e0;
+            --shadow-light: rgba(0, 0, 0, 0.08);
+            --shadow-hover: rgba(0, 0, 0, 0.15);
+            --info-bg: #e8f5e9; /* Lighter green for info */
+            --error-color: #D32F2F; /* Red for errors */
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #f7f9fd 0%, #eef5fc 100%); /* Softer, modern gradient */
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 900px; /* Slightly adjusted max-width */
+            margin: 40px auto;
+            background: var(--bg-light);
+            padding: 35px 30px; /* Increased padding */
+            border-radius: 20px; /* More rounded corners */
+            box-shadow: 0 15px 35px var(--shadow-light); /* Deeper, softer shadow */
+            position: relative;
+            overflow: hidden; /* To contain pseudo-elements if used */
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color); /* Matches primary color */
+            font-family: 'Montserrat', sans-serif; /* A more distinct font for headings */
+            font-size: 2.5em; /* Larger title */
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px; /* Space for underline */
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 80px; /* Wider underline */
+            height: 4px;
+            background: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+            opacity: 0.8;
+        }
+
+        h2 {
+            color: var(--text-dark); /* Darker for better contrast */
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.6em; /* Slightly larger */
+            border-left: 6px solid var(--secondary-color); /* Blue accent */
+            padding-left: 15px; /* More padding */
+            margin-top: 45px; /* More spacing */
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        h3 {
+            color: var(--text-dark);
+            font-weight: 700; /* Bolder */
+            margin-bottom: 12px;
+            font-size: 1.15em;
+        }
+
+        .info-summary,
+        .diagnosis-card,
+        .reasoning-section {
+            background-color: var(--bg-light);
+            border: 1px solid var(--border-color);
+            padding: 25px; /* Increased padding */
+            margin-bottom: 30px;
+            border-radius: 15px; /* Consistent rounded corners */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); /* Subtle inner shadow */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-summary:hover,
+        .diagnosis-card:hover,
+        .reasoning-section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-summary {
+            background: var(--info-bg); /* Lighter green for info */
+            border-left: 6px solid var(--primary-color); /* Primary color accent */
+            color: var(--text-dark);
+            font-size: 0.95em;
+        }
+
+        .info-summary p {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .info-summary strong {
+            color: var(--text-dark);
+        }
+
+        .diagnosis-card {
+            border-left: 6px solid var(--primary-color); /* Primary color for main diagnosis */
+            background-color: #f0fdf0; /* Very light green for main diagnosis card */
+        }
+
+        .diagnosis-card.no-diagnosis {
+            border-left-color: var(--error-color);
+            background-color: #fff0f0; /* Very light red for no diagnosis */
+        }
+
+        .diagnosis-card hr {
+            border: none;
+            border-top: 1px dashed var(--border-color);
+            margin: 20px 0;
+        }
+
+        .reasoning-section h3 {
+            color: var(--text-dark);
+            margin-top: 0;
+        }
+
+        .reasoning-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .reasoning-section ul li {
+            background-color: #f8f8f8; /* Slightly darker background for list items */
+            border: 1px solid #e5e5e5; /* Solid border */
+            padding: 14px 18px; /* More padding */
+            margin-bottom: 10px;
+            border-radius: 10px; /* More rounded */
+            font-family: 'Inter', sans-serif; /* Consistent font */
+            font-size: 0.9em;
+            color: #444; /* Softer text color */
+            line-height: 1.6;
+            transition: background-color 0.2s ease;
+        }
+
+        .reasoning-section ul li:hover {
+            background-color: #eff3f7; /* Light blue on hover */
+        }
+
+        .reasoning-penyakit {
+            display: block;
+            color: var(--secondary-color); /* Blue for disease names in reasoning */
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-weight: 600;
+            background-color: #ffebee;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid var(--error-color);
+            margin-bottom: 25px;
+        }
+
+        .button-kembali {
+            display: inline-flex; /* Use flexbox for centering icon and text */
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #66BB6A, #43A047); /* Green gradient button */
+            color: #fff;
+            padding: 14px 28px; /* Larger padding */
+            text-decoration: none;
+            border-radius: 10px; /* More rounded button */
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+            box-shadow: 0 6px 15px rgba(76, 175, 80, 0.3); /* Green shadow */
+            border: none; /* Remove default border */
+            cursor: pointer;
+        }
+
+        .button-kembali:hover {
+            background: linear-gradient(45deg, #43A047, #388E3C); /* Darker green on hover */
+            transform: translateY(-3px); /* Lift effect */
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4); /* Stronger shadow on hover */
+        }
+
+        .button-kembali svg {
+            margin-right: 8px; /* Space between icon and text */
+        }
+        
+        /* Logout button style */
+        .logout-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #d63031; /* Red for logout */
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        .logout-button:hover {
+            background-color: #c0392b;
+        }
+
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 25px 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            h2 {
+                font-size: 1.4em;
+            }
+            .button-kembali {
+                padding: 12px 20px;
+                font-size: 1em;
+            }
+            .logout-button {
+                top: 10px;
+                right: 10px;
+                padding: 8px 12px;
+                font-size: 0.9em;
+            }
+        }
+  </style>
+</head>
+<body>
+    <a href="{{ url_for('logout') }}" class="logout-button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+    </a>
+  <div class="container">
+    <h1>🧠 Hasil Diagnosis Rinci</h1>
+
+    <div class="info-summary">
+      <h3>📋 Ringkasan Permintaan</h3>
+      <p><strong>Status:</strong> {{ hasil_lengkap.status }}</p>
+      <p><strong>Pesan Sistem:</strong> {{ hasil_lengkap.pesan }}</p>
+      <p><strong>Gejala yang Anda Pilih:</strong> {{ gejala_dipilih_str_display }}</p>
+
+      {% set processed_symptoms_string = hasil_lengkap.gejala_diproses_ids | join(', ') %}
+      {% if hasil_lengkap.gejala_diproses_ids and processed_symptoms_string != gejala_dipilih_str_display %}
+      <p><strong>Gejala yang Diproses Sistem (Internal):</strong> {{ processed_symptoms_string }}</p>
+      {% endif %}
+
+      {% if hasil_lengkap.gejala_tidak_dikenali %}
+      <p class="error-message"><strong>Gejala yang Tidak Dikenali:</strong> {{ hasil_lengkap.gejala_tidak_dikenali|join(', ') }}</p>
+      {% endif %}
+    </div>
+
+    {% if hasil_lengkap.diagnosis_final %}
+      <h2>🏆 Diagnosis Utama yang Terdeteksi:</h2>
+      {% for diag in hasil_lengkap.diagnosis_final %}
+        <div class="diagnosis-card">
+          <h3>{{ diag.nama_penyakit }}</h3>
+          <p><strong>Skor Kepercayaan (Certainty Factor):</strong> {{ diag.skor_kepercayaan_cf }}% ({{ diag.skor_kepercayaan_verbal }})</p>
+          <p><strong>Probabilitas Naive Bayes (Unnormalized):</strong> {{ diag.probabilitas_naive_bayes_unnormalized }}</p>
+          <p><strong>Persentase Kecocokan Aturan (Forward Chaining):</strong> {{ diag.persentase_kecocokan_aturan_fc }}%</p>
+          <hr>
+          <p><strong>Deskripsi Penyakit:</strong> {{ diag.deskripsi }}</p>
+          <p><strong>Solusi / Saran Pengobatan:</strong> {{ diag.solusi }}</p>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="diagnosis-card no-diagnosis">
+        <h3>Tidak Ada Diagnosis Final</h3>
+        <p>Sistem tidak dapat menentukan diagnosis pasti berdasarkan gejala yang diberikan atau tidak ada yang memenuhi ambang batas kepercayaan. {{ hasil_lengkap.pesan }}</p>
+      </div>
+    {% endif %}
+
+    <h2>🔍 Jejak Proses Inferensi (Penjelasan AI):</h2>
+
+    <div class="reasoning-section">
+      <h3>1. Forward Chaining (Pencarian Kandidat Berbasis Aturan)</h3>
+      {% if hasil_lengkap.jejak_inferensi.forward_chaining %}
+      <ul>
+        {% for jejak_fc in hasil_lengkap.jejak_inferensi.forward_chaining %}
+        <li>
+          {% if jejak_fc.penyakit %}
+            <strong class="reasoning-penyakit">Analisis untuk: {{ jejak_fc.penyakit }} (ID: {{ jejak_fc.id_penyakit }})</strong>
+            {{ jejak_fc.pesan }}
+            {% if jejak_fc.aturan_aktif %}
+              <strong>Aturan Aktif:</strong>
+              <ul>
+              {% for aturan_str in jejak_fc.aturan_aktif %}
+                <li>{{ aturan_str }}</li>
+              {% endfor %}
+              </ul>
+            {% endif %}
+          {% else %}
+            {{ jejak_fc.pesan }}
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>Tidak ada jejak forward chaining yang tercatat.</p>
+      {% endif %}
+    </div>
+
+    <div class="reasoning-section">
+      <h3>2. Naive Bayes Classifier (Perhitungan Probabilitas)</h3>
+      {% if hasil_lengkap.jejak_inferensi.naive_bayes %}
+      <ul>
+        {% for jejak_nb in hasil_lengkap.jejak_inferensi.naive_bayes %}
+        <li>
+          <strong class="reasoning-penyakit">Analisis untuk: {{ jejak_nb.penyakit }} (ID: {{ jejak_nb.id_penyakit }})</strong>
+          <strong>Langkah Perhitungan:</strong>
+          <ul>
+            {% for langkah in jejak_nb.langkah_perhitungan %}
+              <li>{{ langkah }}</li>
+            {% endfor %}
+          </ul>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>Tidak ada jejak Naive Bayes yang tercatat.</p>
+      {% endif %}
+    </div>
+
+    <div class="reasoning-section">
+      <h3>3. Certainty Factor (CF) (Penguatan Keyakinan)</h3>
+      {% if hasil_lengkap.jejak_inferensi.certainty_factor %}
+      <ul>
+        {% for jejak_cf in hasil_lengkap.jejak_inferensi.certainty_factor %}
+        <li>
+          <strong class="reasoning-penyakit">Analisis untuk: {{ jejak_cf.penyakit }} (ID: {{ jejak_cf.id_penyakit }})</strong>
+          <strong>Langkah Perhitungan CF:</strong>
+          <ul>
+            {% for langkah_cf in jejak_cf.langkah_perhitungan_cf %}
+              <li>{{ langkah_cf }}</li>
+            {% endfor %}
+          </ul>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p>Tidak ada jejak Certainty Factor yang tercatat.</p>
+      {% endif %}
+    </div>
+
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="{{ url_for('index') }}" class="button-kembali">← Kembali Pilih Gejala</a>
+    </div>
+  </div>
+</body>
+</html>
